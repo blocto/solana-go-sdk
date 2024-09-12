@@ -109,7 +109,7 @@ func main() {
 
 ## Programing model & Program
 
-There are some important tpyes in solana.
+There are some important types in solana.
 
 - Program
 
