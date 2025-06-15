@@ -107,6 +107,55 @@ func main() {
 
 ```
 
+# Transaction Parsing 
+```go
+
+package main
+
+import (
+	"context"
+	"fmt"
+	"github.com/blocto/solana-go-sdk/rpc"
+	"log"
+
+	"github.com/blocto/solana-go-sdk/client"
+	"github.com/blocto/solana-go-sdk/pkg/instructionparser"
+)
+
+func main() {
+	c := client.NewClient(rpc.MainnetRPCEndpoint)
+	//Transaction signature
+	txSig := "67LZFTjbfN1n5PKPeUkh5zDF7uiPEH6eMnK5VoQ42JgNe3tA4gatp3U2reAi5FkcrtfKHASiQLXy4vbhucUKpsug"
+
+	tx, err := c.GetTransaction(context.Background(), txSig)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	if tx == nil {
+		log.Fatal("Transaction not found")
+	}
+
+	fmt.Printf("Parsing %d instructions:\n", len(tx.Transaction.Message.Instructions))
+
+	for i, instr := range tx.Transaction.Message.Instructions {
+		programID := tx.Transaction.Message.Accounts[instr.ProgramIDIndex]
+
+		parsed, err := instructionparser.ParseInstruction(programID, instr.Data)
+		if err != nil {
+			fmt.Printf("Instruction %d: Failed to parse - %v\n", i, err)
+			continue
+		}
+
+		fmt.Printf("Instruction %d:\n", i)
+		fmt.Printf("  Program: %s\n", parsed.ProgramID)
+		fmt.Printf("  Type: %s\n", parsed.Type)
+		fmt.Printf("  Data: %+v\n", parsed.Data)
+		fmt.Println()
+	}
+}
+
+```
 ## Programing model & Program
 
 There are some important tpyes in solana.
