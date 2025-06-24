@@ -52,9 +52,9 @@ func main() {
 
 ## RPC
 
-All interfaces of rpc follow the [solana's json-rpc docs](https://docs.solana.com/developing/clients/jsonrpc-api).
+All interfaces of RPC follow the [solana's json-rpc docs](https://docs.solana.com/developing/clients/jsonrpc-api).
 
-The implementation of client in this project separate into two parts, rpc and wrapped. The wrapped only returns main result value and the rpc returns whole rpc response. You can switch it by yourself for different situation. Take `getBalance` as example:
+The implementation of the client in this project is separated into two parts, RPC and wrapped. The wrapped only returns the main result value, and the RPC returns the whole RPC response. You can switch it by yourself for different situations. Take `getBalance` as an example:
 
 ```go
 package main
@@ -109,23 +109,23 @@ func main() {
 
 ## Programing model & Program
 
-There are some important tpyes in solana.
+There are some important types in Solana.
 
 - Program
 
 resides in the `program/` folder.
 
-- Pubkey (a basic identity of key)
+- Pubkey (basic identity of a key)
 
 resides in the `common/` folder.
 
-- Insturciton (contain many pubkeys and program ID)
-- Message (contain many instructions)
-- Transaction (contain a message and many signatures)
+- Instruction (contains many pubkeys and program ID)
+- Message (contains many instructions)
+- Transaction (contains a message and many signatures)
 - Account (a pub/pri keypair )
 
-reside in the `types/` folder.
+Resides in the `types/` folder.
 
-### More Example
+### More Examples
 
-for more examples, follow `examples/` folder
+For more examples, follow `examples/` folder
